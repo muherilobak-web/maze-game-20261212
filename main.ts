@@ -8,7 +8,6 @@ import {
   chmodSync,
   cpSync,
   existsSync,
-  mkdirSync,
   readdirSync,
   rmSync,
   statSync,
@@ -53,10 +52,11 @@ function makeWorldReadable(path: string): void {
   }
 }
 
-mkdirSync(outputDir, { recursive: true });
+// Folder keluaran akar disediakan penilai dan bisa dimiliki pengguna
+// lain, jadi program ini tidak membuat, menghapus, atau mengubah
+// modenya; yang dibuat dan diatur modenya hanya entri di dalamnya.
 copyTreeIntoOutput("game");
 copyTreeIntoOutput("screenshots");
-makeWorldReadable(outputDir);
 makeWorldReadable(join(outputDir, "game"));
 makeWorldReadable(join(outputDir, "screenshots"));
 
